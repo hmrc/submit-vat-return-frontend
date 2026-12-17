@@ -19,8 +19,8 @@ import uk.gov.hmrc.DefaultBuildSettings.{addTestReportOption, defaultSettings, s
 
 lazy val appDependencies: Seq[ModuleID] = compile ++ test
 val appName = "submit-vat-return-frontend"
-val bootstrapPlayVersion       = "10.9.0"
-val playFrontendHmrc           = "13.16.0"
+val bootstrapPlayVersion       = "10.10.0"
+val playFrontendHmrc           = "13.19.0"
 
 lazy val coverageSettings: Seq[Setting[?]] = {
   import scoverage.ScoverageKeys
