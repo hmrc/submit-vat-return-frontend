@@ -19,8 +19,11 @@ import uk.gov.hmrc.DefaultBuildSettings.{addTestReportOption, defaultSettings, s
 
 lazy val appDependencies: Seq[ModuleID] = compile ++ test
 val appName = "submit-vat-return-frontend"
+val scalaVer  = "2.13.18"
 val bootstrapPlayVersion       = "10.10.0"
 val playFrontendHmrc           = "13.19.0"
+val logbackVersion  = "1.6.10"
+val jacksonDatabindVersion  = "2.22.4"
 
 lazy val coverageSettings: Seq[Setting[?]] = {
   import scoverage.ScoverageKeys
@@ -72,8 +75,13 @@ lazy val microservice: Project = Project(appName, file("."))
   .settings(
     Test / Keys.fork := true,
     Test / javaOptions += "-Dlogger.resource=logback-test.xml",
-    scalaVersion := "2.13.18",
+    scalaVersion := scalaVer,
     libraryDependencies ++= appDependencies,
+    dependencyOverrides ++= Seq(
+      "ch.qos.logback" % "logback-core" % logbackVersion,
+      "ch.qos.logback" % "logback-classic" % logbackVersion,
+      "com.fasterxml.jackson.core" % "jackson-databind" % jacksonDatabindVersion
+    ),
     scalacOptions ++= Seq("-Wconf:cat=unused-imports&site=.*views.html.*:s", "-Wconf:cat=unused&src=routes/.*:s"),
     retrieveManaged := true,
     RoutesKeys.routesImport := Seq("uk.gov.hmrc.play.bootstrap.binders.RedirectUrl")
