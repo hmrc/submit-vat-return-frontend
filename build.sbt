@@ -24,6 +24,10 @@ val bootstrapPlayVersion       = "10.10.0"
 val playFrontendHmrc           = "13.19.0"
 val logbackVersion  = "1.6.10"
 val jacksonDatabindVersion  = "2.22.4"
+val jsonwebtokenVersion = "0.13.0"
+val rabbitmqVersion = "5.39.0"
+val nettyVersion = "4.2.22.Final"
+val guavaVersion = "33.8.0-jre"
 
 lazy val coverageSettings: Seq[Setting[?]] = {
   import scoverage.ScoverageKeys
@@ -80,7 +84,12 @@ lazy val microservice: Project = Project(appName, file("."))
     dependencyOverrides ++= Seq(
       "ch.qos.logback" % "logback-core" % logbackVersion,
       "ch.qos.logback" % "logback-classic" % logbackVersion,
-      "com.fasterxml.jackson.core" % "jackson-databind" % jacksonDatabindVersion
+      "com.fasterxml.jackson.core" % "jackson-databind" % jacksonDatabindVersion,
+      "io.jsonwebtoken" % "jjwt-impl"        % jsonwebtokenVersion,
+      "com.rabbitmq"    % "amqp-client"      % rabbitmqVersion,
+      "io.netty"        % "netty-codec-base" % nettyVersion,
+      "io.netty"        % "netty-handler"    % nettyVersion,
+      "com.google.guava" % "guava" % guavaVersion
     ),
     scalacOptions ++= Seq("-Wconf:cat=unused-imports&site=.*views.html.*:s", "-Wconf:cat=unused&src=routes/.*:s"),
     retrieveManaged := true,
