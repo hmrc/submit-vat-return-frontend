@@ -81,13 +81,13 @@ lazy val microservice: Project = Project(appName, file("."))
     Test / javaOptions += "-Dlogger.resource=logback-test.xml",
     scalaVersion := scalaVer,
     libraryDependencies ++= appDependencies,
+    excludeDependencies ++= Seq(
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
+    ),
     dependencyOverrides ++= Seq(
       "ch.qos.logback" % "logback-core" % logbackVersion,
       "ch.qos.logback" % "logback-classic" % logbackVersion,
       "com.fasterxml.jackson.core" % "jackson-databind" % jacksonDatabindVersion,
-      "io.jsonwebtoken" % "jjwt-impl"        % jsonwebtokenVersion,
-      "io.jsonwebtoken" % "jjwt-api"       % jsonwebtokenVersion,
-      "io.jsonwebtoken" % "jjwt-jackson"        % jsonwebtokenVersion,
       "com.rabbitmq"    % "amqp-client"      % rabbitmqVersion,
       "io.netty"        % "netty-codec-base" % nettyVersion,
       "io.netty"        % "netty-handler"    % nettyVersion,
